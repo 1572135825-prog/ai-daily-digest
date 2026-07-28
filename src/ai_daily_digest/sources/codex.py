@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import logging
 import os
+import subprocess
 from datetime import datetime
 
 import httpx
@@ -23,10 +24,27 @@ log = logging.getLogger(__name__)
 REPO = "openai/codex"
 
 
-def fetch(limit: int = 30) -> list[Item]:
+def _github_headers() -> dict[str, str]:
+    """Use an explicit token, or the active GitHub CLI credential."""
     headers = {"Accept": "application/vnd.github+json"}
-    if token := os.getenv("GITHUB_TOKEN"):
+    token = os.getenv("GITHUB_TOKEN")
+    if not token:
+        try:
+            token = subprocess.check_output(
+                ["gh", "auth", "token", "-h", "github.com"],
+                text=True,
+                stderr=subprocess.DEVNULL,
+                timeout=5,
+            ).strip()
+        except (FileNotFoundError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            token = ""
+    if token:
         headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
+def fetch(limit: int = 30) -> list[Item]:
+    headers = _github_headers()
 
     rel_n = max(3, int(limit * 0.4))
     com_n = max(2, limit - rel_n)

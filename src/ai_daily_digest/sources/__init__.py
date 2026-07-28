@@ -11,14 +11,10 @@ from . import (
     llm_updates,
     claude_code,
     codex,
-    product_learning,
     reddit,
 )
 
 FETCHERS = {
-    "pm_practice": product_learning.fetch_pm_practice,
-    "model_limits": product_learning.fetch_model_limits,
-    "ai_evals": product_learning.fetch_ai_evals,
     "arxiv": arxiv.fetch,
     "ai_news": ai_news.fetch,
     "github_trending": github_trending.fetch,
