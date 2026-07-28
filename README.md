@@ -1,6 +1,6 @@
 # ai-daily-digest
 
-A Claude Code skill that collects daily AI-domain updates and turns them into a product-oriented brief: papers, industry news, tools, model updates, and platform changes — **all from a single phrase like "AI 日报"**.
+A Claude Code skill that periodically collects AI content from research papers, GitHub, official model blogs, and industry sources; filters, ranks, and deduplicates it by category and learning value; then produces an HTML daily digest and Markdown knowledge base, turning scattered updates into browsable, searchable material for continuous learning — **all from a single phrase like "AI 日报"**.
 
 ![Sample HTML output](docs/screenshot.png)
 
@@ -10,7 +10,7 @@ _Actual local run on 2026-07-28: 103 items across 6 categories, with 24 previous
 
 ## What changed in this fork
 
-Compared with the upstream `chenlei1700/ai-daily-digest`, this fork turns a general AI news brief into a learning and decision-support workflow for AI product managers:
+Compared with the upstream `chenlei1700/ai-daily-digest`, this fork turns a general AI news brief into a scheduled content pipeline that collects AI updates from research papers, GitHub, official model blogs, and industry sources; filters, ranks, and deduplicates them by category and learning value; and outputs an HTML daily digest plus a Markdown knowledge base:
 
 - **Six focused update categories:** keeps the daily brief centered on papers, industry news, GitHub projects, model updates, Claude Code, and Codex rather than separate learning-track cards.
 - **Versioned webpage evidence:** validates every link, reads the public page, extracts the text, and records retrieval time, HTTP result, content hash, `ETag`/`Last-Modified` or product version before summarization.
@@ -21,7 +21,7 @@ Compared with the upstream `chenlei1700/ai-daily-digest`, this fork turns a gene
 - **Targeted failure recovery:** preserves completed parts, reports only the malformed, missing, stale, or timed-out slices for retry, and blocks degraded output from reaching the final digest.
 - **Operational automation:** improves GitHub authentication guidance, scheduled token injection, launchd installation, output lifecycle cleanup, and HTML + Markdown Wiki generation for both daily reading and long-term retrieval.
 
-The design goal is not to maximize the number of fetched links. It is to make daily AI updates easier to verify, scan, understand, and connect to product opportunities while keeping the workflow observable and recoverable.
+The design goal is not to maximize the number of fetched links. It is to turn scattered AI information into browsable, searchable, continuously accumulated learning material while keeping collection, summarization, and recovery observable.
 
 ## What it does
 
@@ -37,7 +37,7 @@ When you say "AI 日报" / "今日 AI 简报" / "daily ai digest" in Claude Code
 4. **Versions** extracted text with a content hash plus HTTP/product metadata and caches it for conditional revalidation
 5. **Ranks** every verified item by learning value, source tier, signal strength, and recency
 6. **Builds bounded summary slices** by actual serialized input size, not category count alone; brief items use a verified leading excerpt while deep items retain the full extracted text
-7. **Claude writes AI-PM-oriented summaries in controlled waves** of at most six agents — no extra LLM API call from Python
+7. **Claude writes evidence-bound summaries in controlled waves** of at most six agents — no extra LLM API call from Python
 8. **Validates and atomically merges every summary part** before checking evidence again and rendering HTML plus a Markdown archive
 
 ### Categories
@@ -115,8 +115,8 @@ The HTML brief is a single-file, dependency-free page with learning tabs:
 │ │ arXiv · Yuxiang Huang · 2026-05-18                │       │
 │ │ ─────────────────────────────────────────────    │       │
 │ │ ① 事实：提出端到端可微的稀疏分层注意力 ...           │       │
-│ │ ② 你要学的概念：这是一次模型能力边界变化 ...         │       │
-│ │ ③ 产品经理怎么用：把它转成需求、指标和兜底 ...       │       │
+│ │ ② 关键概念：这是一次模型能力边界变化 ...             │       │
+│ │ ③ 实际影响与应用：判断工作流、成本和风险变化 ...      │       │
 │ │ ④ 可以追问的问题：上线前如何验证失败率？             │       │
 │ ╰──────────────────────────────────────────────────╯       │
 │ ╭──────────────────────────────────────────────────╮ ★ 198 │
@@ -155,7 +155,7 @@ data/
 The HTML has:
 - Learning tabs sorted by importance score
 - Chinese titles with English originals in parentheses
-- Four-section learning summaries for top items: what happened, concept, PM use, follow-up questions
+- Four-section learning summaries for top items: what happened, key concept, practical impact and application, follow-up questions
 - One-sentence brief summaries for the rest
 - ⚠️ `[hype: ...]` annotations when titles contain marketing buzzwords
 

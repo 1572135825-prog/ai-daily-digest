@@ -56,22 +56,22 @@ inside JSON strings. Prefer Chinese quotation marks `“”` in Chinese prose.
 When `summary_mode == "deep"`, write four separate Chinese lines:
 
 1. `① **发生了什么**：` Explain the page in plain language.
-2. `② **你要学的概念**：` Explain one reusable AI product concept.
-3. `③ **产品经理怎么用**：` Connect it to requirements, PRDs, metrics,
-   launch gates, fallback design, risk, or commercialization.
+2. `② **关键概念**：` Explain one reusable AI, technical, or industry concept.
+3. `③ **实际影响与应用**：` Explain the practical impact on users,
+   workflows, products, industry, cost, risk, or adoption decisions.
 4. `④ **可以追问的问题**：` Give one or two concrete follow-up questions.
 
 Category emphasis:
-- `arxiv`: product implications rather than formulas.
+- `arxiv`: practical capability and application implications rather than formulas.
 - `github_trending`, `claude_code`, `codex`: workflow change, permissions,
   reliability, and adoption value.
-- `ai_news`, `llm_updates`: product opportunities, risks, and competition.
+- `ai_news`, `llm_updates`: industry change, opportunities, risks, and competition.
 
 ## Brief summaries
 
 When `summary_mode == "brief"`, write one Chinese sentence of 30-100 Chinese
-characters explaining what the page says and why it matters to an AI product
-manager. Do not use numbered sections.
+characters explaining what the page says and why it matters or what practical
+impact it may have. Do not use numbered sections.
 
 ## Hype marker
 

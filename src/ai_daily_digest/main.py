@@ -559,14 +559,14 @@ def _fallback_summary(it: Item) -> dict[str, str]:
     label = CATEGORY_LABELS.get(it.category, it.category)
     title_zh = it.title
     if it.category == "arxiv":
-        concept = "这条内容来自研究进展，产品经理不必先看公式，应该先判断它可能带来什么新能力或新限制。"
-        pm_use = "阅读时重点追问它能改善哪个用户任务、落地还缺什么条件、是否需要评测集验证。"
+        concept = "这条内容来自研究进展，阅读时不必先看公式，应该先判断它可能带来什么新能力或新限制。"
+        practical_use = "重点追问它能改善哪个真实任务、落地还缺什么条件、是否需要评测集验证。"
     elif it.category in ("github_trending", "claude_code", "codex"):
         concept = "这条内容来自工具或平台变化，适合观察 AI 如何改变具体工作流。"
-        pm_use = "阅读时重点判断它减少了哪一步人工操作、引入了什么权限或可靠性风险、是否值得纳入竞品分析。"
+        practical_use = "重点判断它减少了哪一步人工操作、引入了什么权限或可靠性风险、是否值得采用或继续跟踪。"
     else:
         concept = "这条内容适合用于建立行业判断：哪些能力在变强，哪些成本、监管、竞品或用户心智正在变化。"
-        pm_use = "阅读时重点记录它对产品机会、风险、定价、渠道或用户需求优先级的影响。"
+        practical_use = "重点记录它对行业机会、风险、成本、渠道或用户需求变化的影响。"
 
     happened = (
         f"摘要生成失败。链接和网页正文已经验证，但模型摘要没有成功绑定到当前版本；"
@@ -577,9 +577,9 @@ def _fallback_summary(it: Item) -> dict[str, str]:
         "title_zh": title_zh,
         "summary": (
             f"① **发生了什么**：{happened}\n"
-            f"② **你要学的概念**：{concept}\n"
-            f"③ **产品经理怎么用**：{pm_use}\n"
-            f"④ **可以追问的问题**：这件事对应的真实用户任务是什么？上线前要用什么指标证明它真的有用？"
+            f"② **关键概念**：{concept}\n"
+            f"③ **实际影响与应用**：{practical_use}\n"
+            f"④ **可以追问的问题**：这件事对应的真实任务是什么？采用前要用什么证据或指标证明它真的有用？"
         ),
         "content_sha256": str(it.provenance.get("content_sha256") or ""),
         "source_version": str(it.source_version or ""),

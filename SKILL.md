@@ -1,6 +1,6 @@
 ---
 name: ai-daily-digest
-description: Collect auto-updating AI-domain updates across 6 categories, verify every public link, extract and version the actual webpage text, deduplicate and rank it, write evidence-bound Chinese summaries yourself (no API call), render a traceable HTML brief, and open it in the browser. Use when the user says "AI 日报"、"AI 产品经理日报"、"今日 AI 简报"、"今天 AI 圈"、"daily ai digest"、"ai daily news"、"跑一下日报"、"看下今日 AI"、or similar.
+description: Collect auto-updating AI-domain updates across 6 categories, verify every public link, extract and version the actual webpage text, deduplicate and rank it, write evidence-bound Chinese summaries yourself (no API call), render a traceable HTML brief, and open it in the browser. Use when the user says "AI 日报"、"今日 AI 简报"、"今天 AI 圈"、"daily ai digest"、"ai daily news"、"跑一下日报"、"看下今日 AI"、or similar.
 ---
 
 # AI Daily Digest — skill-mode runner
@@ -125,26 +125,26 @@ identify the full verified webpage. Do not fetch the page again.
 
 #### When `summary_mode == "deep"` (top-K per category)
 
-你要把摘要写给一个**零基础 AI 产品经理实习生**，目标不是炫技，而是帮她建立可复用的产品判断框架。写四段，每段独立成行，前面带圆圈编号：
+你要把摘要写给希望系统了解 AI 进展的普通读者，目标不是炫技，而是帮助读者建立可复用的判断框架。写四段，每段独立成行，前面带圆圈编号：
 
 > ① **发生了什么**：用一句人话说明这条内容讲什么，避免术语堆砌。
 >
-> ② **你要学的概念**：解释 1 个关键 AI 产品概念，例如模型边界、幻觉、RAG、评测集、A/B、人工兜底、Agent 权限、输入输出约束等。
+> ② **关键概念**：解释 1 个可复用的 AI、技术或行业概念，例如模型边界、幻觉、RAG、评测集、Agent 权限、输入输出约束等。
 >
-> ③ **产品经理怎么用**：落到需求梳理、用户场景、PRD、指标、上线门槛、失败兜底、风险提示或商业化判断。
+> ③ **实际影响与应用**：说明它对用户、工作流、产品、行业、成本、风险或采用决策可能产生什么实际影响。
 >
-> ④ **可以追问的问题**：给 1-2 个具体问题，帮助她继续学习或在需求评审中提问。
+> ④ **可以追问的问题**：给 1-2 个具体问题，帮助读者继续学习、验证信息或做出判断。
 
 分类侧重点：
-- `arxiv`：不要过度讲公式，重点翻译成“这个能力未来可能影响什么产品”。
+- `arxiv`：不要过度讲公式，重点翻译成“这个能力未来可能影响什么应用”。
 - `github_trending` / `claude_code` / `codex`：重点讲工具或平台变化会改变什么工作流。
-- `ai_news` / `llm_updates`：重点讲行业变化对产品机会、风险、竞品判断的影响。
+- `ai_news` / `llm_updates`：重点讲行业变化、机会、风险和竞争格局。
 
 如果原文（title 或 `content.text`）含"革命性"、"突破性"、"颠覆"、"史无前例"、"震撼"、"碾压"等夸张词，**在末尾另起一行**用 `⚠️ [hype: <疑似营销措辞>]` 标注。原文没这类词就**不要输出 hype 行**。
 
 #### When `summary_mode == "brief"` (everything else)
 
-写 **1 句中文**（30-100 字），直接说明“网页讲了什么，以及这对 AI 产品经理学习有什么用”。**不要分段、不要圆圈编号**。
+写 **1 句中文**（30-100 字），直接说明“网页讲了什么，以及它为什么重要或有什么实际影响”。**不要分段、不要圆圈编号**。
 
 **5c.** Output schema — `{url: {title_zh, summary, content_sha256, source_version}}`。后两个字段必须从该条目的 `content` 原样复制；合并和 `apply` 都会拒绝缺失、过期或不匹配的摘要：
 
@@ -152,13 +152,13 @@ identify the full verified webpage. Do not fetch the page again.
 {
   "https://www.nngroup.com/articles/ai-user-experience/": {
     "title_zh": "AI 产品指标：看任务完成而不是只看调用量",
-    "summary": "① 发生了什么：这篇内容提醒 AI 产品不能只用访问量或调用量判断成功。\n② 你要学的概念：AI 产品的核心指标应围绕任务完成、采纳率、纠错率和失败兜底，而不是模型看起来多聪明。\n③ 产品经理怎么用：写 PRD 时要把“用户是否采纳 AI 输出”“输出错了怎么改”“哪些场景必须人工确认”写成验收标准。\n④ 可以追问的问题：这个功能的成功样本和失败样本各是什么？上线前最低可接受的错误率是多少？",
+    "summary": "① 发生了什么：这篇内容提醒 AI 产品不能只用访问量或调用量判断成功。\n② 关键概念：AI 产品的核心指标应围绕任务完成、采纳率、纠错率和失败兜底，而不是模型看起来多聪明。\n③ 实际影响与应用：设计和验收 AI 功能时，应明确用户是否采纳输出、错误如何纠正，以及哪些场景必须人工确认。\n④ 可以追问的问题：这个功能的成功样本和失败样本各是什么？上线前最低可接受的错误率是多少？",
     "content_sha256": "<copy from content.content_sha256>",
     "source_version": "<copy from content.source_version>"
   },
   "https://github.com/openclaw/openclaw": {
     "title_zh": "openclaw/openclaw：跨平台个人 AI 助手项目（一周冲上 ★373k）",
-    "summary": "网页将其定位为跨平台个人 AI 助手；产品经理可据正文继续评估它减少了哪些操作，以及权限和可靠性风险。",
+    "summary": "网页将其定位为跨平台个人 AI 助手；可据正文继续评估它减少了哪些操作，以及权限和可靠性风险。",
     "content_sha256": "<copy from content.content_sha256>",
     "source_version": "<copy from content.source_version>"
   }
